@@ -49,6 +49,9 @@ namespace ColorCodes{
     inline constexpr Color ORANGE = {255, 165, 0, 255};
     inline constexpr Color VIOLET = {127, 0, 255, 255};
     inline constexpr Color PEARL_RIVER = {217, 221, 220};
+    inline constexpr Color BRONZE = {206, 137, 70};
+    inline constexpr Color SILVER = {192, 192, 192};
+    inline constexpr Color GOLD = {212, 175, 55};
 }
 
 /*

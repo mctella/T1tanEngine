@@ -24,6 +24,10 @@ class Engine{
         Renderer* getRenderer();
 
         void setFPS(double fps);
+
+        void toggleCursor();
+        void setCursor(bool state);
+        bool isCursorOn();
     private:
         double targetFrameMs = 1000.0 / 120.0;
 

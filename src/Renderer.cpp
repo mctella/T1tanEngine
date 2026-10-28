@@ -170,3 +170,40 @@ void Renderer::setRenderTarget(Texture* target){
         SDL_SetRenderTarget(renderer, nullptr);
     }
 }
+
+Texture Renderer::makeTextureFromMap8(const uint8_t* tile, uint8_t pixSize, const Color palette[], uint16_t w, uint16_t h, uint8_t numPix){
+    Texture newTex = createRenderTarget(w, h);
+    setRenderTarget(&newTex);
+
+    setColor(palette[0]);
+    drawRect({0, 0, static_cast<float>(w), static_cast<float>(h)}, 1);
+
+    uint8_t prevShade = 255;
+    Rect pixel = {
+        0,
+        0,
+        static_cast<float>(pixSize),
+        static_cast<float>(pixSize)
+    };
+
+    uint16_t size = numPix*numPix;
+
+    for(uint8_t i = 0; i < numPix; i++){
+        for(uint8_t j = 0; j < numPix; j++){
+            if(tile[size + i*numPix + j] != 128){
+                if(tile[size + i*numPix +j ] != prevShade){
+                    setColor(calculateShade(palette[tile[i*numPix + j]], tile[size + i*numPix + j]));
+                    prevShade = tile[size + i*numPix + j];
+                }
+                drawRect(pixel, true);
+            }
+            pixel.x += pixSize;
+        }
+        pixel.x = 0;
+        pixel.y += pixSize;
+    }
+
+    // Reset rendering back to the main screen
+    setRenderTarget(nullptr);
+    return newTex;
+}

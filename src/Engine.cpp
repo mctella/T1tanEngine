@@ -56,3 +56,16 @@ void Engine::run(Game& game){
         }
     }
 }
+
+
+void Engine::toggleCursor(){
+    window.toggleCursor();
+}
+
+void Engine::setCursor(bool state){
+    window.setCursor(state);
+}
+
+bool Engine::isCursorOn(){
+    return window.isCursorOn();
+}

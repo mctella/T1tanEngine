@@ -66,6 +66,10 @@ SDL_Scancode Input::getScancode(Key key) const{
             return SDL_SCANCODE_SPACE;
         case Key::Escape:
             return SDL_SCANCODE_ESCAPE;
+        case Key::LeftArr:
+            return SDL_SCANCODE_LEFT;
+        case Key::RightArr:
+            return SDL_SCANCODE_RIGHT;
     }
 }
 

@@ -14,7 +14,9 @@ enum class Key{
     Up,
     Down,
     Space,
-    Escape
+    Escape,
+    LeftArr,
+    RightArr
 };
 
 class Input

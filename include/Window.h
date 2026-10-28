@@ -7,7 +7,7 @@ class Window
 {
     public:
         Window();
-        Window(int width, int height, const char* title);
+        Window(int width, int height, const char* title, bool cursor = true);
         ~Window();
 
         Window(const Window&) = delete;
@@ -15,8 +15,12 @@ class Window
 
         SDL_Window* getWindow();
 
+        void toggleCursor();
+        void setCursor(bool state);
+        bool isCursorOn();
     private:
         SDL_Window* window = nullptr;
+        bool cursor = true;
 };
 
 #endif // WINDOW_H
