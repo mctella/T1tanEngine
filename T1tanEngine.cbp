@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="6" />
+	<Project>
+		<Option title="T1tanEngine" />
+		<Option pch_mode="2" />
+		<Option compiler="gcc" />
+		<Build>
+			<Target title="Debug">
+				<Option output="bin/Debug/T1tanEngine" prefix_auto="1" extension_auto="1" />
+				<Option working_dir="" />
+				<Option object_output="obj/Debug/" />
+				<Option type="2" />
+				<Option compiler="gcc" />
+				<Compiler>
+					<Add option="-g" />
+					<Add directory="$(#sdl2.include)" />
+					<Add directory="include" />
+				</Compiler>
+				<Linker>
+					<Add library="mingw32" />
+					<Add library="SDL2main" />
+					<Add library="SDL2" />
+					<Add directory="$(#sdl2.lib)" />
+				</Linker>
+			</Target>
+			<Target title="Release">
+				<Option output="bin/Release/T1tanEngine" prefix_auto="1" extension_auto="1" />
+				<Option object_output="obj/Release/" />
+				<Option type="0" />
+				<Option compiler="gcc" />
+				<Compiler>
+					<Add option="-O2" />
+					<Add directory="include" />
+				</Compiler>
+				<Linker>
+					<Add option="-s" />
+				</Linker>
+			</Target>
+		</Build>
+		<Compiler>
+			<Add option="-Wall" />
+			<Add directory="C:/libs/sdl2/x86_64-w64-mingw32/include" />
+		</Compiler>
+		<Linker>
+			<Add library="mingw32" />
+			<Add library="SDL2main" />
+			<Add library="SDL2.dll" />
+			<Add library="user32" />
+			<Add library="gdi32" />
+			<Add library="winmm" />
+			<Add library="dxguid" />
+			<Add directory="C:/libs/sdl2/x86_64-w64-mingw32/lib" />
+		</Linker>
+		<ExtraCommands>
+			<Add after="XCOPY $(#sdl2)\bin\*.dll $(TARGET_OUTPUT_DIR) /D /Y" />
+		</ExtraCommands>
+		<Unit filename="include/Animation.h" />
+		<Unit filename="include/Animator.h" />
+		<Unit filename="include/AudioSystem.h" />
+		<Unit filename="include/Camera.h" />
+		<Unit filename="include/Collider.h" />
+		<Unit filename="include/Countdown.h" />
+		<Unit filename="include/Engine.h" />
+		<Unit filename="include/Game.h" />
+		<Unit filename="include/GameContext.h">
+			<Option target="&lt;{~None~}&gt;" />
+		</Unit>
+		<Unit filename="include/GameObject.h" />
+		<Unit filename="include/Geometry.h" />
+		<Unit filename="include/InitError.h" />
+		<Unit filename="include/Input.h" />
+		<Unit filename="include/Renderer.h" />
+		<Unit filename="include/ResourceManager.h" />
+		<Unit filename="include/SDLContext.h" />
+		<Unit filename="include/Scene.h" />
+		<Unit filename="include/Sprite.h" />
+		<Unit filename="include/Texture.h" />
+		<Unit filename="include/Tile.h" />
+		<Unit filename="include/TileMap.h" />
+		<Unit filename="include/Timer.h" />
+		<Unit filename="include/Window.h" />
+		<Unit filename="src/Animation.cpp" />
+		<Unit filename="src/Animator.cpp" />
+		<Unit filename="src/AudioSystem.cpp" />
+		<Unit filename="src/Camera.cpp" />
+		<Unit filename="src/Collider.cpp" />
+		<Unit filename="src/Engine.cpp" />
+		<Unit filename="src/Game.cpp" />
+		<Unit filename="src/GameObject.cpp" />
+		<Unit filename="src/Geometry.cpp" />
+		<Unit filename="src/InitError.cpp" />
+		<Unit filename="src/Input.cpp" />
+		<Unit filename="src/Renderer.cpp" />
+		<Unit filename="src/ResourceManager.cpp" />
+		<Unit filename="src/Scene.cpp" />
+		<Unit filename="src/Sprite.cpp" />
+		<Unit filename="src/Texture.cpp" />
+		<Unit filename="src/Tile.cpp" />
+		<Unit filename="src/TileMap.cpp" />
+		<Unit filename="src/Timer.cpp" />
+		<Unit filename="src/Window.cpp" />
+		<Extensions>
+			<lib_finder disable_auto="1" />
+		</Extensions>
+	</Project>
+</CodeBlocks_project_file>
