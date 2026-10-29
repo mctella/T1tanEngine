@@ -1,8 +1,8 @@
 #include "Engine.h"
 #include "InitError.h"
 
-Engine::Engine(Uint32 flags, int width, int height, char* name):
-    sdl(flags), window(width, height, name), renderer(&window), context{input, audio, resources}
+Engine::Engine(Uint32 flags, int width, int height, const char* name):
+    sdl(flags), window(width, height, name), renderer(&window), context{input, audio, resources, scenes}
     {
 }
 
@@ -17,9 +17,7 @@ void Engine::setFPS(double fps){
     targetFrameMs = 1000.0 / fps;
 }
 
-void Engine::run(Game& game){
-    game.init(context, renderer);
-
+void Engine::run(){
     Timer timer;
 
     constexpr double fixedDt = 1.0 / 120.0;
@@ -29,23 +27,27 @@ void Engine::run(Game& game){
     while(true){
         const Uint64 frameStart = SDL_GetPerformanceCounter();
 
-        input.pollEvents();
+        //
+        context.scenes.processPendingChanges(context, renderer);
 
+        input.pollEvents();
         if(input.quitRequested()){
             break;
         }
 
         const float dt = timer.deltaTime();
-
         accumulator += dt;
+
         while(accumulator >= fixedDt){
-            game.update(static_cast<float>(fixedDt), context);
+            //game.update(static_cast<float>(fixedDt), context);
+            context.scenes.update(static_cast<float>(fixedDt), context);
             accumulator -= fixedDt;
             input.consumeSinglePresses();
         }
 
         renderer.beginFrame();
-        game.render(renderer);
+        //game.render(renderer);
+        context.scenes.render(renderer);
         renderer.endFrame();
 
         const double elapsedMs = (SDL_GetPerformanceCounter() - frameStart) * 1000.0 / frequency;
@@ -68,4 +70,8 @@ void Engine::setCursor(bool state){
 
 bool Engine::isCursorOn(){
     return window.isCursorOn();
+}
+
+GameContext Engine::getContext(){
+    return context;
 }

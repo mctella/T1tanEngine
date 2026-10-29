@@ -56,7 +56,7 @@ void AudioSystem::mix(int16_t* out, int n){
         }
     };
 
-    if(music.buffer && !music.buffer->samples.empty()){
+    if(music.buffer && !music.buffer->samples.empty() && !musicPaused){
         addVoice(music);
     }
 
@@ -76,12 +76,25 @@ void AudioSystem::playMusic(const SoundBuffer& song, float volume){
     auto buf = std::make_shared<const SoundBuffer>(song);
     SDL_LockAudioDevice(device);
     music = Voice{buf, 0, volume, true};
+    musicPaused = false;
     SDL_UnlockAudioDevice(device);
 }
 
 void AudioSystem::stopMusic(){
     SDL_LockAudioDevice(device);
     music.buffer.reset();
+    SDL_UnlockAudioDevice(device);
+}
+
+void AudioSystem::pauseMusic(){
+    SDL_LockAudioDevice(device);
+    musicPaused = true;
+    SDL_UnlockAudioDevice(device);
+}
+
+void AudioSystem::resumeMusic(){
+    SDL_LockAudioDevice(device);
+    musicPaused = false;
     SDL_UnlockAudioDevice(device);
 }
 

@@ -2,6 +2,7 @@
 #define SCENE_H
 
 #include "Renderer.h"
+#include "GameContext.h"
 
 class Scene
 {
@@ -9,7 +10,8 @@ class Scene
         Scene();
         virtual ~Scene();
 
-        virtual void update(float dt) = 0;
+        virtual void init(GameContext& context, Renderer& renderer) = 0;
+        virtual void update(float deltaTime, GameContext& context) = 0;
         virtual void render(Renderer& renderer) = 0;
 
     protected:

@@ -58,6 +58,8 @@ SDL_Scancode Input::getScancode(Key key) const{
             return SDL_SCANCODE_D;
         case Key::G:
             return SDL_SCANCODE_G;
+        case Key::P:
+            return SDL_SCANCODE_P;
         case Key::Up:
             return SDL_SCANCODE_UP;
         case Key::Down:
@@ -79,4 +81,10 @@ bool Input::quitRequested() const{
 
 void Input::setQuit(bool q){
     quit = q;
+}
+
+void Input::clearInput(){
+    for(int i = 0; i < SDL_NUM_SCANCODES; i++){
+        previousKey[i] = keyboardState[i];
+    }
 }

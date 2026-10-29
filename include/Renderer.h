@@ -41,6 +41,7 @@ class Renderer
         Texture createRenderTarget(int width, int height);
         void setRenderTarget(Texture* target);
 
+        Texture makeTextureFromSurface(SDL_Surface* surface);
         Texture makeTextureFromMap8(const uint8_t* tile, uint8_t pixSize, const Color palette[], uint16_t w, uint16_t h, uint8_t numPix);
     private:
         SDL_Renderer *renderer = nullptr;

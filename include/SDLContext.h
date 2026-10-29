@@ -11,10 +11,14 @@ class SDLContext
             if(SDL_Init(flags) != 0){
                 throw InitError();
             }
+            if(TTF_Init() == -1){
+                throw InitError();
+            }
         };
 
         ~SDLContext(){
             SDL_Quit();
+            TTF_Quit();
         }
 
         SDLContext(const SDLContext&) = delete;

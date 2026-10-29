@@ -48,95 +48,11 @@ namespace ColorCodes{
     inline constexpr Color CYAN = {0, 255, 255, 255};
     inline constexpr Color ORANGE = {255, 165, 0, 255};
     inline constexpr Color VIOLET = {127, 0, 255, 255};
-    inline constexpr Color PEARL_RIVER = {217, 221, 220};
-    inline constexpr Color BRONZE = {206, 137, 70};
-    inline constexpr Color SILVER = {192, 192, 192};
-    inline constexpr Color GOLD = {212, 175, 55};
+    inline constexpr Color PEARL_RIVER = {217, 221, 220, 255};
+    inline constexpr Color BRONZE = {206, 137, 70, 255};
+    inline constexpr Color SILVER = {192, 192, 192, 255};
+    inline constexpr Color GOLD = {212, 175, 55, 255};
 }
-
-/*
-constexpr bool NUMBERS[10][6][4] = {
-    {
-        {true, true, true, true},
-        {true, false, false, true},
-        {true, false, false, true},
-        {true, false, false, true},
-        {true, false, false, true},
-        {true, true, true, true}
-    },
-    {
-        {false, false, false, true},
-        {false, false, false, true},
-        {false, false, false, true},
-        {false, false, false, true},
-        {false, false, false, true},
-        {false, false, false, true}
-    },
-    {
-        {true, true, true, true},
-        {false, false, false, true},
-        {true, true, true, true},
-        {true, false, false, false},
-        {true, false, false, false},
-        {true, true, true, true}
-    },
-    {
-        {true, true, true, true},
-        {false, false, false, true},
-        {true, true, true, true},
-        {false, false, false, true},
-        {false, false, false, true},
-        {true, true, true, true}
-    },
-    {
-        {true, false, false, true},
-        {true, false, false, true},
-        {true, true, true, true},
-        {false, false, false, true},
-        {false, false, false, true},
-        {false, false, false, true},
-    },
-    {
-        {true, true, true, true},
-        {true, false, false, false},
-        {true, true, true, true},
-        {false, false, false, true},
-        {false, false, false, true},
-        {true, true, true, true}
-    },
-    {
-        {true, false, false, false},
-        {true, false, false, false},
-        {true, true, true, true},
-        {true, false, false, true},
-        {true, false, false, true},
-        {true, true, true, true}
-    },
-    {
-        {true, true, true, true},
-        {false, false, false, true},
-        {false, false, false, true},
-        {false, false, false, true},
-        {false, false, false, true},
-        {false, false, false, true}
-    },
-    {
-        {true, true, true, true},
-        {true, false, false, true},
-        {true, true, true, true},
-        {true, false, false, true},
-        {true, false, false, true},
-        {true, true, true, true}
-    },
-    {
-        {true, true, true, true},
-        {true, false, false, true},
-        {true, true, true, true},
-        {false, false, false, true},
-        {false, false, false, true},
-        {true, true, true, true}
-    }
-};*/
 
 inline constexpr uint32_t NUMBERS[10] = {
     0xAE00EAAA,

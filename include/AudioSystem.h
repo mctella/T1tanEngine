@@ -66,6 +66,9 @@ class AudioSystem
         void playSfx(const SoundBuffer& sound, float volume = 1.0f);
         void playTone(float frequency, float duration, float volume = 0.25f);
         SoundBuffer buildFullTheme(const SongData& song);
+
+        void pauseMusic();
+        void resumeMusic();
     private:
         struct Voice {
             std::shared_ptr<const SoundBuffer> buffer;
@@ -84,6 +87,8 @@ class AudioSystem
         std::vector<Voice> sfxVoices;
         std::vector<int32_t> mixBuf;
         static constexpr size_t MAX_SFX_VOICES = 16;
+
+        bool musicPaused = false;
 };
 
 #endif // AUDIOSYSTEM_H

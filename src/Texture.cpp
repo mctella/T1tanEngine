@@ -11,6 +11,12 @@ Texture::~Texture(){
 
 Texture::Texture(Texture&& other) noexcept {
     sdlTexture = other.sdlTexture;
+    w = other.w;
+    h = other.h;
+
+    other.sdlTexture = nullptr;
+    other.w = 0;
+    other.h = 0;
 }
 
 Texture& Texture::operator=(Texture&& other) noexcept {
@@ -19,7 +25,10 @@ Texture& Texture::operator=(Texture&& other) noexcept {
         sdlTexture = other.sdlTexture;
         w = other.w;
         h = other.h;
+
         other.sdlTexture = nullptr;
+        other.w = 0;
+        other.h = 0;
     }
     return *this;
 }

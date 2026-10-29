@@ -22,7 +22,8 @@ class Texture
         Texture& operator=(Texture&& other) noexcept;
 
         SDL_Texture* get() const { return sdlTexture; }
-
+        int getWidth() const { return w; }
+        int getHeight() const { return h; }
     private:
         SDL_Texture* sdlTexture = nullptr;
         int w = 0;

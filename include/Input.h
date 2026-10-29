@@ -11,6 +11,7 @@ enum class Key{
     S,
     D,
     G,
+    P,
     Up,
     Down,
     Space,
@@ -33,6 +34,7 @@ class Input
         void setQuit(bool q);
 
         void consumeSinglePresses();
+        void clearInput();
     private:
         bool quit = false;
         const Uint8* keyboardState = nullptr;

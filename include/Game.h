@@ -8,6 +8,8 @@
 #include "AudioSystem.h"
 #include "Renderer.h"
 #include "ResourceManager.h"
+#include "SceneManager.h"
+#include "Font.h"
 #include <algorithm>
 #include <vector>
 #include <random>

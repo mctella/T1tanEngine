@@ -8,6 +8,7 @@ Renderer::Renderer(Window *window):
     if(!renderer){
         throw InitError();
     }
+    SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
 }
 
 Renderer::~Renderer()
@@ -160,6 +161,10 @@ Texture Renderer::createRenderTarget(int width, int height){
         SDL_TEXTUREACCESS_TARGET,
         width, height
     );
+    if(rawTex){
+        SDL_SetTextureBlendMode(rawTex, SDL_BLENDMODE_BLEND);
+    }
+
     return Texture(rawTex, width, height);
 }
 
@@ -206,4 +211,22 @@ Texture Renderer::makeTextureFromMap8(const uint8_t* tile, uint8_t pixSize, cons
     // Reset rendering back to the main screen
     setRenderTarget(nullptr);
     return newTex;
+}
+
+Texture Renderer::makeTextureFromSurface(SDL_Surface* surface){
+    if(!surface){
+        return Texture();
+    }
+    SDL_Texture* rawTex = SDL_CreateTextureFromSurface(renderer, surface);
+
+    if(!rawTex){
+        return Texture();
+    }
+
+    int width = 0;
+    int height = 0;
+
+    SDL_QueryTexture(rawTex, nullptr, nullptr, &width, &height);
+
+    return Texture(rawTex, width, height);
 }
