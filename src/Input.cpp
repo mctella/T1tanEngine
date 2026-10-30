@@ -19,6 +19,8 @@ void Input::pollEvents(){
     while(SDL_PollEvent(&event)){
         if(event.type == SDL_QUIT){
             quit = true;
+        }else if(event.type == SDL_TEXTINPUT){
+            inputText += event.text.text;
         }
     }
 
@@ -66,12 +68,20 @@ SDL_Scancode Input::getScancode(Key key) const{
             return SDL_SCANCODE_DOWN;
         case Key::Space:
             return SDL_SCANCODE_SPACE;
+        case Key::LCTRL:
+            return SDL_SCANCODE_LCTRL;
         case Key::Escape:
             return SDL_SCANCODE_ESCAPE;
-        case Key::LeftArr:
+        case Key::Backspace:
+            return SDL_SCANCODE_BACKSPACE;
+        case Key::Return:
+            return SDL_SCANCODE_RETURN;
+        case Key::Left:
             return SDL_SCANCODE_LEFT;
-        case Key::RightArr:
+        case Key::Right:
             return SDL_SCANCODE_RIGHT;
+        default:
+            return SDL_SCANCODE_UNKNOWN;
     }
 }
 
@@ -87,4 +97,20 @@ void Input::clearInput(){
     for(int i = 0; i < SDL_NUM_SCANCODES; i++){
         previousKey[i] = keyboardState[i];
     }
+}
+
+void Input::startTextInput(){
+    SDL_StartTextInput();
+}
+
+void Input::stopTextInput(){
+    SDL_StopTextInput();
+}
+
+std::string Input::getTypedText() const{
+    return inputText;
+}
+
+void Input::clearTypedText(){
+    inputText.clear();
 }

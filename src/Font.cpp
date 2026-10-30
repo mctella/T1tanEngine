@@ -2,6 +2,9 @@
 
 Font::Font(const std::string& path, int fontSize){
     font = TTF_OpenFont(path.c_str(), fontSize);
+    if(!font){
+        SDL_Log("Failed to load font at %s: %s", path.c_str(), TTF_GetError());
+    }
 }
 
 Font::~Font(){
@@ -23,3 +26,18 @@ Texture Font::createTextTexture(Renderer& renderer, const std::string& text, Col
 
     return tex;
 }
+
+Font::Font(Font&& other) noexcept {
+    font = other.font;
+    other.font = nullptr;
+}
+
+Font& Font::operator=(Font&& other) noexcept {
+    if(this != &other){
+        if(font) TTF_CloseFont(font);
+        font = other.font;
+        other.font = nullptr;
+    }
+    return *this;
+}
+

@@ -150,6 +150,7 @@ void Renderer::drawScore(const Rect& rect, int score, uint8_t length){
 }
 
 void Renderer::drawTexture(const Texture& texture, const Rect& destination){
+    if(!texture.get()) return;
     SDL_Rect dest = convertRect(destination);
     SDL_RenderCopy(renderer, texture.get(), nullptr, &dest);
 }

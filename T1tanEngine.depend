@@ -614,7 +614,7 @@
 	<unordered_map>
 	"Animation.h"
 
-1792535383 source:c:\users\diego\documents\t1tangames\t1tanengine\src\audiosystem.cpp
+1793233223 source:c:\users\diego\documents\t1tangames\t1tanengine\src\audiosystem.cpp
 	"AudioSystem.h"
 	<iostream>
 	<fstream>
@@ -675,8 +675,9 @@
 	<random>
 	<array>
 
-1793232122 c:\users\diego\documents\t1tangames\t1tanengine\include\input.h
+1793367784 c:\users\diego\documents\t1tangames\t1tanengine\include\input.h
 	<SDL2/SDL.h>
+	<string>
 
 1793216840 c:\users\diego\documents\t1tangames\t1tanengine\include\renderer.h
 	"Window.h"
@@ -727,10 +728,10 @@
 	"InitError.h"
 	<exception>
 
-1793232122 source:c:\users\diego\documents\t1tangames\t1tanengine\src\input.cpp
+1793367906 source:c:\users\diego\documents\t1tangames\t1tanengine\src\input.cpp
 	"Input.h"
 
-1793229130 source:c:\users\diego\documents\t1tangames\t1tanengine\src\renderer.cpp
+1793363174 source:c:\users\diego\documents\t1tangames\t1tanengine\src\renderer.cpp
 	"Renderer.h"
 
 1792535227 source:c:\users\diego\documents\t1tangames\t1tanengine\src\resourcemanager.cpp
@@ -787,10 +788,10 @@
 	<memory>
 	<vector>
 
-1793219125 source:c:\users\diego\documents\t1tangames\t1tanengine\src\font.cpp
+1793367212 source:c:\users\diego\documents\t1tangames\t1tanengine\src\font.cpp
 	"Font.h"
 
-1793216794 c:\users\diego\documents\t1tangames\t1tanengine\include\font.h
+1793369009 c:\users\diego\documents\t1tangames\t1tanengine\include\font.h
 	<SDL2/SDL_ttf.h>
 	<string>
 	"Texture.h"
