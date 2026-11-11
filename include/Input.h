@@ -12,6 +12,7 @@ enum class Key{
     S,
     D,
     G,
+    O,
     P,
     Up,
     Down,
@@ -28,6 +29,8 @@ class Input
 {
     private:
         std::string inputText;
+        float keyHoldTimes[SDL_NUM_SCANCODES] = {0.0f};
+        float lastRepeatTimes[SDL_NUM_SCANCODES] = {0.0f};
     public:
         Input();
         virtual ~Input();
@@ -46,6 +49,10 @@ class Input
         void stopTextInput();
         std::string getTypedText() const;
         void clearTypedText();
+
+        void updateTimers(float deltaTime);
+
+        bool wasKeyDAS(Key key, float delay = 0.4f, float repeatRate = 0.05f);
     private:
         bool quit = false;
         const Uint8* keyboardState = nullptr;

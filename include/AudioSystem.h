@@ -7,6 +7,7 @@
 #include <vector>
 #include <utility>
 #include <memory>
+#include <queue>
 #include <algorithm>
 
 namespace NoteCodes {
@@ -62,8 +63,8 @@ class AudioSystem
 
         void playMusic(const SoundBuffer& song, float volume = 0.5f);
         void stopMusic();
-        void playSfx(std::shared_ptr<const SoundBuffer> sound, float volume = 1.0f);
-        void playSfx(const SoundBuffer& sound, float volume = 1.0f);
+        void playSfx(std::shared_ptr<const SoundBuffer> sound, float volume = 1.0f/*, bool queue = false*/);
+        void playSfx(const SoundBuffer& sound, float volume = 1.0f/*, bool queue = false*/);
         void playTone(float frequency, float duration, float volume = 0.25f);
         SoundBuffer buildFullTheme(const SongData& song);
 
@@ -86,6 +87,7 @@ class AudioSystem
         Voice music;
         std::vector<Voice> sfxVoices;
         std::vector<int32_t> mixBuf;
+        //std::queue<Voice> pendingSfx;
         static constexpr size_t MAX_SFX_VOICES = 16;
 
         bool musicPaused = false;

@@ -11,9 +11,7 @@ Input::~Input()
 }
 
 void Input::pollEvents(){
-    for(int i = 0; i < SDL_NUM_SCANCODES; i++){
-        previousKey[i] = keyboardState[i];
-    }
+
     SDL_Event event;
 
     while(SDL_PollEvent(&event)){
@@ -28,8 +26,10 @@ void Input::pollEvents(){
 }
 
 void Input::consumeSinglePresses(){
-    for(int i = 0; i < SDL_NUM_SCANCODES; i++){
-        previousKey[i] = keyboardState[i];
+    if(keyboardState){
+        for(int i = 0; i < SDL_NUM_SCANCODES; i++){
+            previousKey[i] = keyboardState[i];
+        }
     }
 }
 
@@ -60,6 +60,8 @@ SDL_Scancode Input::getScancode(Key key) const{
             return SDL_SCANCODE_D;
         case Key::G:
             return SDL_SCANCODE_G;
+        case Key::O:
+            return SDL_SCANCODE_O;
         case Key::P:
             return SDL_SCANCODE_P;
         case Key::Up:
@@ -113,4 +115,31 @@ std::string Input::getTypedText() const{
 
 void Input::clearTypedText(){
     inputText.clear();
+}
+
+void Input::updateTimers(float deltaTime){
+    for(int i = 0; i < SDL_NUM_SCANCODES; i++){
+        if(keyboardState[i]){
+            keyHoldTimes[i] += deltaTime;
+        }else{
+            keyHoldTimes[i] = 0.0f;
+            lastRepeatTimes[i] = 0.0f;
+        }
+    }
+}
+
+bool Input::wasKeyDAS(Key key, float delay, float repeatRate){
+    if(wasKeyPressed(key)) return true;
+
+    SDL_Scancode code = getScancode(key);
+    float currentHoldTime = keyHoldTimes[code];
+
+    if(keyHoldTimes[code] >= delay){
+        float timeSinceDelay = keyHoldTimes[code] - delay;
+        if(timeSinceDelay >= lastRepeatTimes[code] + repeatRate){
+            lastRepeatTimes[code] = timeSinceDelay;
+            return true;
+        }
+    }
+    return false;
 }

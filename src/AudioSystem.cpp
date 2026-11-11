@@ -67,6 +67,11 @@ void AudioSystem::mix(int16_t* out, int n){
                        [](const Voice& v){ return v.pos >= v.buffer->samples.size(); }),
                     sfxVoices.end());
 
+    /*if(sfxVoices.empty() && !pendingSfx.empty()){
+        sfxVoices.push_back(pendingSfx.front());
+        pendingSfx.pop();
+    }*/
+
     for(int i = 0; i < n; i++){
         out[i] = static_cast<int16_t>(std::clamp(mixBuf[i], -32768, 32768));
     }
@@ -98,17 +103,19 @@ void AudioSystem::resumeMusic(){
     SDL_UnlockAudioDevice(device);
 }
 
-void AudioSystem::playSfx(std::shared_ptr<const SoundBuffer> sound, float volume){
+void AudioSystem::playSfx(std::shared_ptr<const SoundBuffer> sound, float volume/*, bool queue*/){
     if(!sound || sound->samples.empty()) return;
     SDL_LockAudioDevice(device);
     if(sfxVoices.size() < MAX_SFX_VOICES){
         sfxVoices.push_back(Voice{std::move(sound), 0, volume, false});
-    }
+    }/*else if(queue){
+        pendingSfx.push(Voice{std::move(sound), 0, volume, false});
+    }*/
     SDL_UnlockAudioDevice(device);
 }
 
-void AudioSystem::playSfx(const SoundBuffer& sound, float volume){
-    playSfx(std::make_shared<const SoundBuffer>(sound), volume);
+void AudioSystem::playSfx(const SoundBuffer& sound, float volume/*, bool queue*/){
+    playSfx(std::make_shared<const SoundBuffer>(sound), volume/*, queue*/);
 }
 
 SoundBuffer AudioSystem::generateTone(float frequency, float duration, float volume){

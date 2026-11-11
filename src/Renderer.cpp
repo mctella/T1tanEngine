@@ -177,7 +177,7 @@ void Renderer::setRenderTarget(Texture* target){
     }
 }
 
-Texture Renderer::makeTextureFromMap8(const uint8_t* tile, uint8_t pixSize, const Color palette[], uint16_t w, uint16_t h, uint8_t numPix){
+Texture Renderer::makeTextureFromMap8(uint8_t** tile, uint8_t pixSize, const Color palette[], uint16_t w, uint16_t h, uint8_t numPix){
     Texture newTex = createRenderTarget(w, h);
     setRenderTarget(&newTex);
 
@@ -192,14 +192,16 @@ Texture Renderer::makeTextureFromMap8(const uint8_t* tile, uint8_t pixSize, cons
         static_cast<float>(pixSize)
     };
 
-    uint16_t size = numPix*numPix;
+    //uint16_t size = numPix*numPix;
 
     for(uint8_t i = 0; i < numPix; i++){
         for(uint8_t j = 0; j < numPix; j++){
-            if(tile[size + i*numPix + j] != 128){
-                if(tile[size + i*numPix +j ] != prevShade){
-                    setColor(calculateShade(palette[tile[i*numPix + j]], tile[size + i*numPix + j]));
-                    prevShade = tile[size + i*numPix + j];
+            uint8_t colorIdx = tile[i][j];
+            uint8_t shade = tile[numPix+i][j];
+            if(shade != 128){
+                if(shade != prevShade){
+                    setColor(calculateShade(palette[colorIdx], shade));
+                    prevShade = shade;
                 }
                 drawRect(pixel, true);
             }

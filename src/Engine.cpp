@@ -43,6 +43,7 @@ void Engine::run(){
             context.scenes.update(static_cast<float>(fixedDt), context);
             accumulator -= fixedDt;
             input.consumeSinglePresses();
+            input.updateTimers(fixedDt);
         }
 
         renderer.beginFrame();
