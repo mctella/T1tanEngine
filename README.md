@@ -21,9 +21,6 @@ A 2D game engine written in C++ using SDL2, paired with a custom editor for prop
 - **TextEdit:** Tool for custom assets. Working. Can save and open file with windows dialog, can scroll horizontally and vertically.
 - **Pac-Man (WIP):** Implemented Tileset and Tilemap for the maze. Implementing Entity and Animations. 
 
+**Build:** Project made with Code::Blocks. Following CMake file.
+[CMakelists.txt](https://github.com/user-attachments/files/35613774/CMakelists.txt)
 
-# T1tanEngine - Motore di Gioco 2D in C++ & Gestione Risorse Personalizzata
-
-Un Motore di Gioco scritto in C++ usando SDL2, insieme ad un editor di formati di audio e immagine proprietari, usato attraverso vari giochi funzionanti (**Pong**, **Tetris**, **PacMan** ancora in sviluppo).
-
-## Highlights 
