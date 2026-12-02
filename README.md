@@ -16,9 +16,9 @@ A 2D game engine written in C++ using SDL2, paired with a custom editor for prop
         The engine, after pairing it with a Tileset texture, can create a texture from the file by repeating as much as the quantity indicates the tileset index indicated right after.
 
 ## Current Status & Next Steps
-- **Pong:** First test project. Playable.
-- **Tetris:** Fully Playable with music and sound effects. Supports Game Controller.
-- **TextEdit:** Tool for custom assets. Working. Can save and open file with windows dialog, can scroll horizontally and vertically.
+- **[Pong](https://github.com/mctella/Pong):** First test project. Playable.
+- **[Tetris](https://github.com/mctella/Tetris):** Fully Playable with music and sound effects. Supports Game Controller.
+- **[TextEdit](https://github.com/TextEdit):** Tool for custom assets. Working. Can save and open file with windows dialog, can scroll horizontally and vertically.
 - **Pac-Man (WIP):** Implemented Tileset and Tilemap for the maze. Implementing Entity and Animations. 
 
 **Build:** Project made with Code::Blocks. Following CMake file.
