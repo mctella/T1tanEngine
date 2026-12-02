@@ -22,5 +22,5 @@ A 2D game engine written in C++ using SDL2, paired with a custom editor for prop
 - **Pac-Man (WIP):** Implemented Tileset and Tilemap for the maze. Implementing Entity and Animations. 
 
 **Build:** Project made with Code::Blocks. Following CMake file.
-[CMakelists.txt](https://github.com/user-attachments/files/35613774/CMakelists.txt)
+[CMakeLists.txt](https://github.com/user-attachments/files/35613774/CMakelists.txt)
 
